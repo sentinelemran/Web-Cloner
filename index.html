@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Osman Gani — Site Vault</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="avatar">
+    <img src="https://cdn.phototourl.com/free/2026-09-12-8ae1ac71-fbed-4f9d-a534-82078750a497.png" alt="Osman Gani" />
+  </div>
+  <h1 class="name">Osman Gani</h1>
+  <p class="role">Site Vault <span class="dash">—</span> full-page downloader</p>
+</header>
+
+<main class="wrap">
+
+  <div class="card">
+    <div class="field-row">
+      <input id="urlInput" type="url" placeholder="https://example.com" autocomplete="off" />
+      <button id="goBtn" class="go-btn">Fetch site</button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optCss" checked /> CSS files</label>
+      <label><input type="checkbox" id="optJs" checked /> JS files</label>
+      <label><input type="checkbox" id="optImg" checked /> Images</label>
+      <label><input type="checkbox" id="optCssAssets" checked /> Fonts/images inside CSS</label>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div><span class="dot" id="statusDot"></span><span id="statusText">Waiting for a URL</span></div>
+    <div class="actions">
+      <button class="mini-btn" id="clearBtn" disabled>Clear</button>
+      <button class="mini-btn" id="previewBtn" disabled>Preview</button>
+      <button class="mini-btn primary" id="downloadBtn" disabled>Download .zip</button>
+    </div>
+  </div>
+
+  <div class="log-panel">
+    <div class="log-header">
+      <span>Fetch log</span>
+      <span id="logCount">0 files</span>
+    </div>
+    <div class="log-body" id="logBody">
+      <div class="log-empty">Paste a URL above and click "Fetch site" to begin.</div>
+    </div>
+  </div>
+
+  <p class="foot-note">
+    Some sites block cross-origin requests (CORS). When a direct fetch fails, this tool retries through a public read-only proxy. Sites that require login, or that build pages entirely with JavaScript after load, may not download perfectly — this pulls the raw markup and linked assets, not a live-rendered snapshot.
+  </p>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
